@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Market Session for Even Realities G2</title>
+<meta name="description" content="Your stock portfolio on Even Realities G2 glasses: day P&amp;L, positions, top mover, why it is moving, alerts, and paper trades behind a guarded confirm card.">
+<link rel="icon" href="logo.png">
+<style>
+:root{--bg:#07110d;--fg:#e6f4ec;--mut:#9db5a8;--acc:#4dff88;--card:#0d1b15;--line:#1f3a2c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--acc)}main{max-width:960px;margin:0 auto;padding:40px 16px 64px}
+header{display:flex;gap:20px;align-items:center;flex-wrap:wrap}header img{width:88px;height:88px;border-radius:20px}
+h1{font-size:clamp(30px,6vw,44px);margin:0;line-height:1.1}.track{color:var(--mut);margin:4px 0 0;font-size:15px}
+.tag{font-size:clamp(18px,2.6vw,21px);margin:24px 0}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin:8px 0 32px}
+.btn{display:inline-block;padding:13px 22px;border-radius:12px;text-decoration:none;font-weight:600;border:1px solid var(--line)}
+.btn.primary{background:var(--acc);color:#04140b;border-color:var(--acc)}.btn.ghost{color:var(--fg);background:var(--card)}
+.note{color:var(--mut);font-size:15px;margin:-20px 0 32px}
+video,.shot{width:100%;border-radius:14px;border:1px solid var(--line);background:#000;display:block}
+h2{font-size:22px;margin:40px 0 12px}ul{padding-left:20px}li{margin:10px 0}
+footer{color:var(--mut);font-size:14px;margin-top:48px;border-top:1px solid var(--line);padding-top:16px}
+</style></head><body><main>
+<header><img src="logo.png" alt=""><div><h1>Market Session</h1><p class="track">for Even Realities G2 · Heads Up hackathon · Track 03: Exchanges &amp; Stocks (Interactive Brokers)</p></div></header>
+<p class="tag">Your stock portfolio on Even Realities G2 glasses: day P&amp;L, positions, top mover, why it is moving, alerts, and paper trades behind a guarded confirm card.</p>
+<div class="cta"><a class="btn primary" href="demo/">Try it in your browser</a><a class="btn ghost" href="https://github.com/ChrisSewell/market-session-g2">Source on GitHub</a><a class="btn ghost" href="#video">Watch the demo</a></div>
+<p class="note">The browser demo runs the app&rsquo;s real code on the sample portfolio (green day). No broker, no account, no network calls. Use the buttons or your keyboard (arrows, Enter, Esc, M) as the glasses touchpad or R1 ring.</p>
+<h2>What it does</h2><ul><li><b>Glanceable portfolio.</b> Day P&amp;L, net liquidation and the top mover on one screen, with an intraday chart.</li>
+<li><b>Positions and stock detail.</b> Swipe through holdings; press for today, shares, value and gain.</li>
+<li><b>Paper trades with guard rails.</b> Market, limit and stop orders by list or by voice, always behind a confirm card that shows IBKR&rsquo;s own preview and warnings.</li>
+<li><b>Real IBKR paper accounts.</b> Connects to your own Interactive Brokers paper account through IBKR&rsquo;s Client Portal Gateway. Tested end to end in live market hours.</li>
+<li><b>Demo mode, no setup.</b> Every screen works on a sample portfolio with no account and no keys. That is what the browser demo runs.</li></ul>
+<h2 id="video">Demo video</h2>
+<video src="market-session-demo.mp4" controls preload="metadata" playsinline poster="gallery.png"></video>
+<h2>On the glasses</h2>
+<img class="shot" src="gallery.png" alt="Market Session screens captured from the Even Hub simulator">
+<h2>Run it on your G2</h2>
+<p>Clone the repo, <code>npm install</code>, <code>npm run dev</code>, then scan the QR from <code>npx evenhub qr</code> in the Even app. Full steps, including the simulator, are in the <a href="https://github.com/ChrisSewell/market-session-g2#readme">README</a>.</p>
+<footer>Built by Chris Sewell for the Even Realities &ldquo;Heads Up&rdquo; hackathon, November 2026. The browser preview approximates the G2 display (576&times;288 green micro-LED, firmware font); the real thing runs on the glasses.</footer>
+</main></body></html>
