@@ -1,0 +1,27 @@
+{
+  "package_id": "com.chrissewell.marketsession",
+  "edition": "202601",
+  "name": "Market Session",
+  "version": "0.3.1",
+  "min_app_version": "2.2.10",
+  "min_sdk_version": "0.0.16",
+  "entrypoint": "index.html",
+  "tagline": "Your portfolio and today's movers, at a glance.",
+  "description": "Keep your portfolio's day P&L, positions and top movers in view during market hours. Ask why a stock is moving, get price and move alerts, and place paper trades (market, limit, stop, or by voice) behind a confirm card. Works on sample data with no setup, or with your own Interactive Brokers paper account through IBKR's Client Portal Gateway.",
+  "permissions": [
+    {
+      "name": "network",
+      "desc": "Talks to your IBKR gateway and to the Market Session backend for voice orders and \"Why is it moving?\".",
+      "whitelist": [
+        "https://g2f.flightaware.workers.dev"
+      ]
+    },
+    {
+      "name": "g2-microphone",
+      "desc": "Lets you say an order (\"buy 10\") instead of picking it from a list."
+    }
+  ],
+  "supported_languages": [
+    "en"
+  ]
+}

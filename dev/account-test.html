@@ -1,0 +1,17 @@
+<!doctype html><html><body><div id="app"></div>
+<script type="module">
+// Playwright harness for the phone account section against dev/fake-foundation.mts.
+import { renderPhone, attachAccount } from '/src/phone.ts'
+import { AlpacaBroker, accountHandlers } from '/src/alpaca.ts'
+import { createFoundation } from '/src/foundation/index.ts'
+const fdn = createFoundation({ app: 'ibkr', url: 'http://127.0.0.1:8787' })
+const params = new URLSearchParams(location.search)
+const linked = params.get('live') !== '0' && (await AlpacaBroker.linked(fdn))
+const alpaca = linked ? new AlpacaBroker(fdn) : null
+if (alpaca) await alpaca.load()
+window.state = { linked }
+window.open = (u) => { window.opened = u; fetch(u) }  // pretend the user finished the key page
+renderPhone(document.getElementById('app'), { scenario: 'mixed', source: alpaca ? 'alpaca' : 'demo', canConnect: true })
+attachAccount(accountHandlers(fdn, alpaca))
+window.ready = true
+</script></body></html>

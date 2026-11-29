@@ -1,0 +1,10 @@
+<!doctype html><html><body><div id="app"></div>
+<script type="module">
+import { renderPhone, attachController } from '/src/phone.ts'
+renderPhone(document.getElementById('app'), { scenario: 'mixed' })
+window.calls = []
+attachController({
+  positionsForPhone: () => [{ conid: 1, symbol: 'NVDA', qty: 300, last: 120 }, { conid: 2, symbol: 'AAPL', qty: 80, last: 228 }],
+  requestOrder: async (conid, side, qty) => { window.calls.push({ conid, side, qty }); return 'Check your glasses and press to confirm.' },
+})
+</script></body></html>
