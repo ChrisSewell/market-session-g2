@@ -5,7 +5,7 @@ set -u
 OUT=${1:-/tmp/shots}; DEMO=${2:-mixed}; B=http://127.0.0.1:9898
 mkdir -p "$OUT"; rm -f "$OUT"/*.png
 pkill -f evenhub-simulator 2>/dev/null; sleep 1
-(xvfb-run -a node node_modules/@evenrealities/evenhub-simulator/bin/index.js "http://127.0.0.1:5173/?demo=$DEMO" --automation-port 9898 > /tmp/claude-0/sim.log 2>&1 &)
+(xvfb-run -a node node_modules/@evenrealities/evenhub-simulator/bin/index.js "http://127.0.0.1:5173/?demo=$DEMO" --automation-port 9898 > "$OUT/sim.log" 2>&1 &)
 for i in $(seq 1 30); do curl -s $B/api/ping >/dev/null && break; sleep 1; done; sleep 5
 shot(){ curl -s $B/api/screenshot/glasses -o "$OUT/$1.png"; }
 inp(){ curl -s -X POST $B/api/input -H 'Content-Type: application/json' -d "{\"action\":\"$1\"}" >/dev/null; sleep ${2:-1.5}; }

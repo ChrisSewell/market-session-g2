@@ -1018,7 +1018,12 @@ export class GlassesController {
   private whySource(): string {
     // Without the shared backend, crypto 'why' is Coinbase's own 24 h stats, not AI.
     if (this.fdn?.mode === 'live') return 'AI · news'
-    return this.crypto ? 'Coinbase 24 h' : this.broker.label.includes('IBKR') ? 'Headlines' : 'Price only'
+    return this.crypto ? 'Coinbase 24 h' : this.fallbackSource()
+  }
+
+  /** What the broker's own answer is built from when there's no AI line. */
+  private fallbackSource(): string {
+    return this.broker.label === 'Demo' ? 'Sample' : this.broker.label.includes('IBKR') ? 'Headlines' : 'Price only'
   }
 
   isCrypto(): boolean {
@@ -1055,7 +1060,7 @@ export class GlassesController {
     let source = this.whySource()
     try {
       const ai = this.fdn?.mode === 'live' && !this.crypto ? await this.aiWhy(p).catch((e) => (console.warn('[why] AI unavailable', e), null)) : null
-      if (this.fdn?.mode === 'live' && !this.crypto && !ai) source = this.broker.label.includes('IBKR') ? 'Headlines' : 'Price only'
+      if (this.fdn?.mode === 'live' && !this.crypto && !ai) source = this.fallbackSource()
       body = ai ?? (await this.broker.explain(p.symbol, dayChangePct(p)))
       this.whyCache.set(`${p.symbol}:${dayChangePct(p).toFixed(3)}`, body)
     } catch (err) {

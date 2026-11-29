@@ -9,7 +9,7 @@
     "check": "tsx scripts/glyphs.mts",
     "preview": "vite preview",
     "pack": "npm run build && evenhub pack app.json dist -o market-session.ehpk",
-    "simulate": "evenhub-simulator http://localhost:5173",
+    "simulate": "node node_modules/@evenrealities/evenhub-simulator/bin/index.js http://localhost:5173",
     "qr": "evenhub qr --url http://$(ipconfig getifaddr en0 2>/dev/null || hostname -I | cut -d' ' -f1):5173"
   },
   "dependencies": {

@@ -35,10 +35,10 @@ npm run simulate     # in a second terminal: opens the Even Hub simulator on it
 It opens on a sample portfolio (a green day) with a paper ledger, so every screen works,
 orders included. In the simulator, swipe up/down moves, a click acts and a double click goes
 back. Other sample days: add `?demo=red`, `mixed`, `closed` or `empty` to the URL
-(`npx evenhub-simulator "http://localhost:5173/?demo=red"`).
+(`node node_modules/@evenrealities/evenhub-simulator/bin/index.js "http://localhost:5173/?demo=red"`).
 
 - **On glasses, no account:** `npm run dev` and `npm run qr`, then scan the code in the Even app
-  (prototype mode), or install `market-session.ehpk`.
+  (prototype mode), or run `npm run pack` and install the `market-session.ehpk` it builds.
 - **With your IBKR paper account:** see [IBKR paper account](#ibkr-paper-account-client-portal-gateway).
 
 ## Screens (House design language)
@@ -90,7 +90,7 @@ working orders and cancel. It tickles the session every minute. IBKR asks you to
 about once a week.
 
 Without an IBKR account: `npx tsx dev/fake-gateway.mts` (flags `--logged-out`, `--live-account`)
-then `IBKR_GATEWAY_URL=http://127.0.0.1:5001 npx vite`. Orders over 50 shares get a warning
+then `IBKR_GATEWAY_URL=http://127.0.0.1:5001 npx vite` and open the app with `?broker=ibkr`. Orders over 50 shares get a warning
 prompt; `curl -X POST 'http://127.0.0.1:5001/dev/price?conid=4815747&last=124'` moves a price
 (and fills resting orders) to test alerts.
 
@@ -172,4 +172,5 @@ Headless simulator in a Linux container needs `apt-get install libwebkit2gtk-4.1
 
 `src/g2/` (palette, serial, draw, paginate, geometry) and the container/paint pipeline in
 `src/glasses/containers.ts` are adapted from the author's earlier G2 projects (g2-design-principles,
-g2-pawguard), written before Nov 23 2026. `src/foundation/` is the project's shared foundation client (vendored). Everything else was written during the hackathon.
+g2-pawguard), written before Nov 23 2026, as are the `innerWidth`/`pxTruncate` helpers in
+`src/glasses/geometry.ts` (from g2-pawguard). `src/foundation/` is the project's shared foundation client (vendored). Everything else was written during the hackathon.

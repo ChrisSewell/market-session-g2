@@ -3,7 +3,7 @@
 // later without touching any screen.
 
 import type { OrderPreview, OrderRequest, OrderResult, Session } from './model'
-import { DemoMarket, DEMO_WHY, type DemoScenario } from './fixtures'
+import { DemoMarket, demoWhy, type DemoScenario } from './fixtures'
 
 export interface Broker {
   readonly label: string
@@ -91,8 +91,8 @@ export class DemoBroker implements Broker {
     return 'Order cancelled.'
   }
 
-  async explain(symbol: string): Promise<string> {
+  async explain(symbol: string, changePct: number): Promise<string> {
     await wait(900)
-    return DEMO_WHY[symbol] ?? 'No clear news today; it is moving with the market.'
+    return demoWhy(symbol, changePct)
   }
 }

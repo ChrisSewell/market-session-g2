@@ -192,13 +192,38 @@ export class DemoMarket {
 }
 
 /** Canned catalysts so "why is it moving?" works offline (demo / no foundation). */
-export const DEMO_WHY: Record<string, string> = {
-  NVDA: 'Down on reports of new US export limits on AI chips to China. Most chip names are lower too.',
-  AAPL: 'Up after upbeat iPhone demand checks from two analysts ahead of the holiday quarter.',
-  MSFT: 'Drifting with the market; no company news today.',
-  AMZN: 'Up on early Black Friday sales data and an analyst price-target raise.',
-  TSLA: 'Up after a delivery estimate beat and a robotaxi permit headline.',
-  SPY: 'Broad market slightly up ahead of the holiday-shortened week.',
-  META: 'Slightly lower after an EU regulatory fine was confirmed.',
-  GOOGL: 'Flat; traders await a court ruling on search remedies.',
+/** Sample "why is it moving?" lines, one per direction, so a green day never explains a rise with bad news. */
+export const DEMO_WHY: Record<string, { up: string; down: string }> = {
+  NVDA: {
+    up: 'Up on strong AI data-center orders from cloud customers. Most chip names are higher too.',
+    down: 'Down on reports of new US export limits on AI chips to China. Most chip names are lower too.',
+  },
+  AAPL: {
+    up: 'Up after upbeat iPhone demand checks from two analysts ahead of the holiday quarter.',
+    down: 'Down with other hardware names as analysts trim holiday-quarter iPhone estimates.',
+  },
+  MSFT: { up: 'Drifting up with the market; no company news today.', down: 'Drifting down with the market; no company news today.' },
+  AMZN: {
+    up: 'Up on early Black Friday sales data and an analyst price-target raise.',
+    down: 'Down as early Black Friday data points to slower online sales growth.',
+  },
+  TSLA: {
+    up: 'Up after a delivery estimate beat and a robotaxi permit headline.',
+    down: 'Down with other EV makers after a soft industry sales report.',
+  },
+  SPY: { up: 'Broad market slightly up ahead of the holiday-shortened week.', down: 'Broad market slightly lower ahead of the holiday-shortened week.' },
+  META: {
+    up: 'Slightly higher as an EU fine came in below what traders feared.',
+    down: 'Slightly lower after an EU regulatory fine was confirmed.',
+  },
+  GOOGL: {
+    up: 'Edging up as traders await a court ruling on search remedies.',
+    down: 'Edging down as traders await a court ruling on search remedies.',
+  },
+}
+
+export function demoWhy(symbol: string, changePct: number): string {
+  const line = DEMO_WHY[symbol]
+  const up = changePct >= 0
+  return line ? (up ? line.up : line.down) : `${up ? 'Up' : 'Down'} with the market today; no company-specific news.`
 }
